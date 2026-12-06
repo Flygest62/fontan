@@ -1,0 +1,2760 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ФОНТАН — Столовая, кофейня и кафе в Каспийске | Меню и заказ с собой</title>
+    <meta name="description" content="Кафе-столовая и кофейня «Фонтан» в Каспийске (ул. Каспийская, 2). Большие порции по демократичным ценам, авторский интерьер с барельефами родного края, намазхана, завтраки весь день и заказ с собой.">
+
+    <!-- Системные и Google шрифты с быстрым fallback -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================================
+           1. ДИЗАЙН-ТОКЕНЫ И БАЗОВЫЕ СТИЛИ (АВТОНОМНЫЙ CSS БЕЗ ВНЕШНИХ БИБЛИОТЕК)
+           ========================================================= */
+        :root {
+            --bg-cream: #FBF8F3;
+            --bg-sand: #F3ECE1;
+            --bg-card: #FFFFFF;
+            --text-main: #25201C;
+            --text-muted: #5F564E;
+            --accent-copper: #B85D3B;
+            --accent-copper-hover: #9E4B2C;
+            --accent-copper-soft: rgba(184, 93, 59, 0.12);
+            --accent-olive: #4A634E;
+            --accent-olive-soft: #EBF1EC;
+            --border-light: #E6DDD0;
+            --whatsapp: #22C55E;
+            --whatsapp-hover: #16A34A;
+            --shadow-sm: 0 2px 8px rgba(37, 32, 28, 0.04);
+            --shadow-md: 0 10px 28px rgba(37, 32, 28, 0.08);
+            --shadow-lg: 0 20px 45px rgba(37, 32, 28, 0.14);
+            --radius-md: 14px;
+            --radius-lg: 20px;
+            --radius-xl: 28px;
+            --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --font-serif: 'Cormorant Garamond', Georgia, serif;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-cream);
+            color: var(--text-main);
+            line-height: 1.55;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button, input, select {
+            font-family: inherit;
+        }
+
+        section[id] {
+            scroll-margin-top: 132px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1220px;
+            margin: 0 auto;
+            padding: 0 18px;
+        }
+
+        /* =========================================================
+           2. ВЕРХНЯЯ ИНФО-ПАНЕЛЬ (СТАТУС РАБОТЫ, АДРЕС, РЕЙТИНГ)
+           ========================================================= */
+        .top-bar {
+            background-color: #25201C;
+            color: #F3ECE1;
+            font-size: 13px;
+            padding: 9px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .top-bar-inner {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px 18px;
+        }
+
+        .top-bar-left, .top-bar-right {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px 18px;
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: 12px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #22C55E;
+            box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.25);
+        }
+
+        .status-dot.closed {
+            background-color: #F59E0B;
+            box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.25);
+        }
+
+        .top-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #E6DDD0;
+            transition: color 0.2s;
+        }
+
+        .top-link:hover {
+            color: #E38B6B;
+        }
+
+        .rating-badge-mini {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            color: #FCD34D;
+            font-weight: 600;
+        }
+
+        /* =========================================================
+           3. ЛИПКАЯ ШАПКА И НАВИГАЦИЯ
+           ========================================================= */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(251, 248, 243, 0.94);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-light);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .header-main {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 12px 0;
+        }
+
+        /* Фирменный логотип «ФОНТАН» */
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--accent-copper) 0%, #8F4226 100%);
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(184, 93, 59, 0.28);
+        }
+
+        .brand-title {
+            font-family: var(--font-serif);
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            line-height: 1;
+            color: var(--text-main);
+        }
+
+        .brand-sub {
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--text-muted);
+            margin-top: 3px;
+            letter-spacing: 0.02em;
+        }
+
+        .main-nav {
+            display: none;
+            align-items: center;
+            gap: 24px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .main-nav a {
+            position: relative;
+            padding: 4px 0;
+            transition: color 0.2s;
+        }
+
+        .main-nav a:hover {
+            color: var(--accent-copper);
+        }
+
+        @media (min-width: 960px) {
+            .main-nav {
+                display: flex;
+            }
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-phone-header {
+            display: none;
+            align-items: center;
+            gap: 6px;
+            padding: 10px 14px;
+            border-radius: 14px;
+            border: 1px solid var(--border-light);
+            background: #FFFFFF;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-main);
+            transition: all 0.2s;
+        }
+
+        .btn-phone-header:hover {
+            border-color: var(--accent-copper);
+            color: var(--accent-copper);
+        }
+
+        @media (min-width: 640px) {
+            .btn-phone-header {
+                display: inline-flex;
+            }
+        }
+
+        .btn-cart {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            background-color: var(--accent-copper);
+            color: #FFFFFF;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 14px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(184, 93, 59, 0.25);
+            transition: background-color 0.2s, transform 0.15s;
+        }
+
+        .btn-cart:hover {
+            background-color: var(--accent-copper-hover);
+        }
+
+        .btn-cart:active {
+            transform: scale(0.98);
+        }
+
+        .cart-badge {
+            background-color: #25201C;
+            color: #FFFFFF;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 999px;
+        }
+
+        /* Панель категорий меню внутри шапки */
+        .cat-bar {
+            border-top: 1px solid var(--border-light);
+            background-color: rgba(243, 236, 225, 0.65);
+            padding: 9px 0;
+        }
+
+        .cat-scroll {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        .cat-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .cat-pill {
+            white-space: nowrap;
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--text-main);
+            font-size: 13px;
+            font-weight: 600;
+            padding: 7px 14px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .cat-pill:hover {
+            background-color: rgba(255, 255, 255, 0.75);
+        }
+
+        .cat-pill.active {
+            background-color: var(--accent-copper);
+            color: #FFFFFF;
+            box-shadow: 0 2px 8px rgba(184, 93, 59, 0.25);
+        }
+
+        /* =========================================================
+           4. HERO-СЕКЦИЯ И ОСОБЕННОСТИ ЗАВЕДЕНИЯ
+           ========================================================= */
+        .hero {
+            padding: 36px 0 48px;
+            background: radial-gradient(circle at top right, #EFE4D4 0%, var(--bg-cream) 65%);
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 32px;
+            align-items: center;
+        }
+
+        @media (min-width: 960px) {
+            .hero-grid {
+                grid-template-columns: 1.2fr 0.8fr;
+                gap: 44px;
+            }
+        }
+
+        .hero-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .hero-rating-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: #FFFFFF;
+            border: 1px solid var(--border-light);
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-main);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .hero-rating-chip span.star {
+            color: #F59E0B;
+        }
+
+        .hero-format-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: var(--accent-olive-soft);
+            color: var(--accent-olive);
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .hero-title {
+            font-family: var(--font-serif);
+            font-size: clamp(34px, 5vw, 54px);
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--text-main);
+            margin-bottom: 16px;
+        }
+
+        .hero-title span {
+            color: var(--accent-copper);
+        }
+
+        .hero-desc {
+            font-size: 16px;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin-bottom: 26px;
+        }
+
+        .hero-cta-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background-color: var(--accent-copper);
+            color: #FFFFFF;
+            font-weight: 600;
+            font-size: 15px;
+            padding: 14px 24px;
+            border-radius: 16px;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(184, 93, 59, 0.25);
+            transition: all 0.2s;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-copper-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-whatsapp-hero {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background-color: #FFFFFF;
+            color: var(--text-main);
+            border: 1px solid var(--border-light);
+            font-weight: 600;
+            font-size: 15px;
+            padding: 14px 22px;
+            border-radius: 16px;
+            transition: all 0.2s;
+        }
+
+        .btn-whatsapp-hero:hover {
+            border-color: var(--whatsapp);
+            background-color: #F0FDF4;
+        }
+
+        /* Сетка ключевых преимуществ */
+        .features-strip {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        @media (min-width: 640px) {
+            .features-strip {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .feature-tag {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid var(--border-light);
+            padding: 10px 12px;
+            border-radius: 14px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .feature-tag svg {
+            width: 18px;
+            height: 18px;
+            color: var(--accent-copper);
+            flex-shrink: 0;
+        }
+
+        /* Декоративная карточка-барельеф справа в Hero */
+        .hero-art-card {
+            background: #FFFFFF;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-xl);
+            padding: 24px;
+            box-shadow: var(--shadow-md);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-art-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, var(--accent-copper), var(--accent-olive));
+        }
+
+        .art-caption {
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid var(--bg-sand);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        /* =========================================================
+           5. КАТАЛОГ МЕНЮ С ИНТЕРАКТИВНЫМИ ОПЦИЯМИ В КАРТОЧКАХ
+           ========================================================= */
+        .menu-section {
+            padding: 48px 0;
+        }
+
+        .menu-toolbar {
+            background: #FFFFFF;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            margin-bottom: 32px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        @media (min-width: 768px) {
+            .menu-toolbar {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+            }
+        }
+
+        .section-heading {
+            font-family: var(--font-serif);
+            font-size: clamp(28px, 4vw, 38px);
+            font-weight: 700;
+            line-height: 1.15;
+            color: var(--text-main);
+        }
+
+        .section-sub {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .search-box {
+            position: relative;
+            width: 100%;
+            max-width: 380px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 40px 12px 42px;
+            border-radius: 14px;
+            border: 1px solid var(--border-light);
+            background-color: var(--bg-cream);
+            font-size: 14px;
+            color: var(--text-main);
+            transition: all 0.2s;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--accent-copper);
+            background-color: #FFFFFF;
+            box-shadow: 0 0 0 3px var(--accent-copper-soft);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 18px;
+            height: 18px;
+            color: var(--text-muted);
+            pointer-events: none;
+        }
+
+        .search-clear {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 4px;
+            display: none;
+        }
+
+        .category-block {
+            margin-bottom: 44px;
+        }
+
+        .category-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 8px;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .category-title {
+            font-family: var(--font-serif);
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .category-count {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+            background: var(--bg-sand);
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+
+        .dishes-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 18px;
+        }
+
+        @media (min-width: 640px) {
+            .dishes-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .dishes-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        /* Карточка блюда */
+        .dish-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+        }
+
+        .dish-card:hover {
+            border-color: rgba(184, 93, 59, 0.45);
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+
+        .dish-top-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .dish-badge {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 8px;
+            background: var(--accent-copper-soft);
+            color: var(--accent-copper);
+        }
+
+        .dish-badge.olive {
+            background: var(--accent-olive-soft);
+            color: var(--accent-olive);
+        }
+
+        .dish-weight {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+            background: var(--bg-cream);
+            padding: 3px 9px;
+            border-radius: 8px;
+            margin-left: auto;
+        }
+
+        .dish-name {
+            font-family: var(--font-serif);
+            font-size: 22px;
+            font-weight: 700;
+            line-height: 1.2;
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
+
+        .dish-desc {
+            font-size: 13.5px;
+            color: var(--text-muted);
+            line-height: 1.5;
+            margin-bottom: 14px;
+        }
+
+        /* Переключатели вариантов (объём / вкус / котлета / гарнир) */
+        .variant-group {
+            margin-bottom: 14px;
+        }
+
+        .variant-label {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .variant-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .variant-btn {
+            font-size: 12px;
+            font-weight: 600;
+            padding: 6px 10px;
+            border-radius: 10px;
+            border: 1px solid var(--border-light);
+            background: var(--bg-cream);
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .variant-btn:hover {
+            border-color: var(--accent-copper);
+        }
+
+        .variant-btn.selected {
+            background: #25201C;
+            color: #FFFFFF;
+            border-color: #25201C;
+        }
+
+        /* Чекбокс-опция (+апельсиновый фреш к лимонаду) */
+        .addon-toggle {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 10px;
+            border-radius: 10px;
+            background: var(--accent-olive-soft);
+            color: var(--accent-olive);
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 14px;
+            user-select: none;
+        }
+
+        .addon-toggle input {
+            accent-color: var(--accent-olive);
+            width: 15px;
+            height: 15px;
+            cursor: pointer;
+        }
+
+        .dish-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding-top: 14px;
+            border-top: 1px solid var(--bg-sand);
+            margin-top: auto;
+        }
+
+        .dish-price {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .btn-add-dish {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 9px 16px;
+            border-radius: 12px;
+            border: none;
+            background: var(--bg-sand);
+            color: var(--text-main);
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-add-dish:hover {
+            background: var(--accent-copper);
+            color: #FFFFFF;
+        }
+
+        .qty-stepper {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--accent-copper);
+            color: #FFFFFF;
+            padding: 4px;
+            border-radius: 12px;
+        }
+
+        .qty-stepper button {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            border: none;
+            background: rgba(255, 255, 255, 0.16);
+            color: #FFFFFF;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.15s;
+        }
+
+        .qty-stepper button:hover {
+            background: rgba(255, 255, 255, 0.28);
+        }
+
+        .qty-stepper span {
+            min-width: 20px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        /* =========================================================
+           6. УСЛОВИЯ ЗАКАЗА, САМОВЫВОЗА И ДОСТАВКИ
+           ========================================================= */
+        .conditions-section {
+            padding: 48px 0;
+            background: var(--bg-sand);
+            border-top: 1px solid var(--border-light);
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .conditions-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            margin-top: 28px;
+        }
+
+        @media (min-width: 768px) {
+            .conditions-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .condition-card {
+            background: #FFFFFF;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .condition-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            background: var(--accent-copper-soft);
+            color: var(--accent-copper);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
+
+        .condition-card h3 {
+            font-family: var(--font-serif);
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .condition-card p {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .condition-highlight {
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid var(--bg-sand);
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--accent-olive);
+        }
+
+        /* =========================================================
+           7. ОТЗЫВЫ ГОСТЕЙ (УНИКАЛЬНЫЕ, БЕЗ ДУБЛЕЙ)
+           ========================================================= */
+        .reviews-section {
+            padding: 52px 0;
+        }
+
+        .reviews-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .yandex-score-box {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: #FFFFFF;
+            border: 1px solid var(--border-light);
+            padding: 12px 18px;
+            border-radius: 16px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .score-number {
+            font-size: 28px;
+            font-weight: 700;
+            color: #FFFFFF;
+            background: #16A34A;
+            padding: 4px 12px;
+            border-radius: 12px;
+            line-height: 1.1;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 18px;
+        }
+
+        @media (min-width: 640px) {
+            .reviews-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .reviews-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .review-card {
+            background: #FFFFFF;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .review-author {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .author-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: var(--bg-sand);
+            color: var(--accent-copper);
+            font-weight: 700;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .review-stars {
+            color: #F59E0B;
+            font-size: 13px;
+            letter-spacing: 1px;
+        }
+
+        .review-text {
+            font-size: 13.5px;
+            color: var(--text-muted);
+            line-height: 1.55;
+        }
+
+        .review-source {
+            margin-top: 14px;
+            font-size: 11px;
+            font-weight: 600;
+            color: #8C8278;
+        }
+
+        /* =========================================================
+           8. КОНТАКТЫ И ИНТЕРАКТИВНАЯ КАРТА-СХЕМА (БЕЗ БИТОГО IFRAME)
+           ========================================================= */
+        .contacts-section {
+            padding: 48px 0 64px;
+        }
+
+        .contacts-card {
+            background: #25201C;
+            color: #FBF8F3;
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr;
+            box-shadow: var(--shadow-lg);
+        }
+
+        @media (min-width: 900px) {
+            .contacts-card {
+                grid-template-columns: 1.1fr 0.9fr;
+            }
+        }
+
+        .contacts-info {
+            padding: 32px 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        @media (min-width: 640px) {
+            .contacts-info {
+                padding: 44px;
+            }
+        }
+
+        .contact-list {
+            display: grid;
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .contact-item svg {
+            width: 20px;
+            height: 20px;
+            color: #E38B6B;
+            flex-shrink: 0;
+            margin-top: 3px;
+        }
+
+        .contact-item-label {
+            font-size: 12px;
+            color: #B8AFA6;
+        }
+
+        .contact-item-value {
+            font-size: 15px;
+            font-weight: 600;
+            color: #FFFFFF;
+        }
+
+        .map-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .btn-map {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 11px 16px;
+            border-radius: 12px;
+            font-size: 13.5px;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.1);
+            color: #FFFFFF;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            transition: all 0.2s;
+        }
+
+        .btn-map:hover {
+            background: var(--accent-copper);
+            border-color: var(--accent-copper);
+        }
+
+        /* Визуальная векторная схема локации */
+        .location-visual {
+            background: #2F2823;
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        @media (min-width: 900px) {
+            .location-visual {
+                border-top: none;
+                border-left: 1px solid rgba(255, 255, 255, 0.08);
+            }
+        }
+
+        /* =========================================================
+           9. ПОДВАЛ (ЧИСТЫЙ, БЕЗ РЕКЛАМЫ КОНСТРУКТОРОВ)
+           ========================================================= */
+        .site-footer {
+            background: #1C1815;
+            color: #A89F96;
+            font-size: 13px;
+            padding: 24px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .footer-inner {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        /* =========================================================
+           10. ВЫДВИЖНАЯ КОРЗИНА (DRAWER) И TOAST
+           ========================================================= */
+        .drawer-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(28, 24, 21, 0.65);
+            backdrop-filter: blur(4px);
+            z-index: 90;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s;
+        }
+
+        .drawer-backdrop.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .cart-drawer {
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: 100%;
+            max-width: 440px;
+            background: var(--bg-cream);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            box-shadow: -10px 0 40px rgba(0, 0, 0, 0.2);
+            transform: translateX(100%);
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .cart-drawer.open {
+            transform: translateX(0);
+        }
+
+        .drawer-header {
+            padding: 18px 20px;
+            background: #FFFFFF;
+            border-bottom: 1px solid var(--border-light);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .drawer-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .cart-item-row {
+            background: #FFFFFF;
+            border: 1px solid var(--border-light);
+            border-radius: 16px;
+            padding: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .mode-switch {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            background: var(--bg-sand);
+            padding: 5px;
+            border-radius: 14px;
+        }
+
+        .mode-btn {
+            border: none;
+            background: transparent;
+            padding: 8px 6px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .mode-btn.active {
+            background: #FFFFFF;
+            color: var(--text-main);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .form-field {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .form-field label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .form-field input {
+            padding: 11px 14px;
+            border-radius: 12px;
+            border: 1px solid var(--border-light);
+            background: #FFFFFF;
+            font-size: 14px;
+            color: var(--text-main);
+        }
+
+        .form-field input:focus {
+            outline: none;
+            border-color: var(--accent-copper);
+        }
+
+        .drawer-footer {
+            padding: 18px 20px;
+            background: #FFFFFF;
+            border-top: 1px solid var(--border-light);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .btn-wa-submit {
+            width: 100%;
+            padding: 14px;
+            border-radius: 14px;
+            border: none;
+            background: var(--whatsapp);
+            color: #FFFFFF;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: background 0.2s;
+        }
+
+        .btn-wa-submit:hover {
+            background: var(--whatsapp-hover);
+        }
+
+        .btn-copy-order {
+            width: 100%;
+            padding: 10px;
+            border-radius: 12px;
+            border: 1px solid var(--border-light);
+            background: var(--bg-cream);
+            color: var(--text-main);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-copy-order:hover {
+            background: var(--bg-sand);
+        }
+
+        /* Плавающая кнопка корзины на мобильных */
+        .mobile-float-cart {
+            position: fixed;
+            bottom: 16px;
+            left: 16px;
+            right: 16px;
+            z-index: 45;
+            background: #25201C;
+            color: #FFFFFF;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 16px;
+            padding: 14px 18px;
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            font-weight: 700;
+            box-shadow: var(--shadow-lg);
+            cursor: pointer;
+        }
+
+        @media (max-width: 639px) {
+            .mobile-float-cart.visible {
+                display: flex;
+            }
+        }
+
+        /* Уведомление Toast */
+        .toast {
+            position: fixed;
+            bottom: 82px;
+            left: 50%;
+            transform: translateX(-50%) translateY(16px);
+            background: #25201C;
+            color: #FFFFFF;
+            padding: 11px 18px;
+            border-radius: 14px;
+            font-size: 13.5px;
+            font-weight: 600;
+            box-shadow: var(--shadow-lg);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.25s;
+            z-index: 120;
+            white-space: nowrap;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. ВЕРХНЯЯ ПАНЕЛЬ СО СТАТУСОМ РАБОТЫ И АДРЕСОМ -->
+    <div class="top-bar">
+        <div class="container top-bar-inner">
+            <div class="top-bar-left">
+                <div class="status-pill" id="live-status-pill">
+                    <span class="status-dot" id="live-status-dot"></span>
+                    <span id="live-status-text">Ежедневно 08:00 – 22:00</span>
+                </div>
+                <a href="https://yandex.ru/maps/?text=Каспийск,+улица+Каспийская,+2" target="_blank" rel="noopener noreferrer" class="top-link">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+                    </svg>
+                    <span>г. Каспийск, ул. Каспийская, 2</span>
+                </a>
+            </div>
+            <div class="top-bar-right">
+                <span class="rating-badge-mini">★ 5.0 на Яндекс Картах (331 отзыв)</span>
+                <a href="tel:+79882910202" class="top-link" style="font-weight: 600;">+7 (988) 291-02-02</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. ЛИПКАЯ ШАПКА И НАВИГАЦИЯ -->
+    <header class="site-header">
+        <div class="container">
+            <div class="header-main">
+                <!-- Фирменный логотип «ФОНТАН» вместо заглушки «Логотип» -->
+                <a href="#" class="brand">
+                    <div class="brand-icon" aria-hidden="true">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                            <path d="M12 3v15"/>
+                            <path d="M12 7c-3 0-5 2-5 5"/>
+                            <path d="M12 7c3 0 5 2 5 5"/>
+                            <path d="M4 18c2.5 1.5 5.5 1.5 8 0 2.5 1.5 5.5 1.5 8 0"/>
+                            <path d="M6 21c2 1 4 1 6 0 2 1 4 1 6 0"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="brand-title">ФОНТАН</div>
+                        <div class="brand-sub">Столовая · Кофейня · Кафе | Каспийск</div>
+                    </div>
+                </a>
+
+                <nav class="main-nav" aria-label="Основная навигация">
+                    <a href="#about">О нас</a>
+                    <a href="#menu">Меню</a>
+                    <a href="#conditions">Условия заказа</a>
+                    <a href="#reviews">Отзывы</a>
+                    <a href="#contacts">Контакты</a>
+                </nav>
+
+                <div class="header-actions">
+                    <a href="tel:+79882910202" class="btn-phone-header">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+                        </svg>
+                        <span>Позвонить</span>
+                    </a>
+
+                    <button type="button" class="btn-cart" id="open-cart-btn">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>
+                        </svg>
+                        <span>Корзина</span>
+                        <span id="header-total">0 ₽</span>
+                        <span class="cart-badge" id="header-count">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Липкая панель категорий с горизонтальной прокруткой -->
+        <div class="cat-bar">
+            <div class="container">
+                <div class="cat-scroll" id="category-tabs"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 3. ПЕРВЫЙ ЭКРАН (HERO) И ОСОБЕННОСТИ -->
+    <section class="hero" id="about">
+        <div class="container hero-grid">
+            <div>
+                <div class="hero-badges">
+                    <div class="hero-rating-chip">
+                        <span class="star">★</span> 5.0 на Яндекс Картах · 331 отзыв
+                    </div>
+                    <div class="hero-format-chip">
+                        Ежедневно с 08:00 до 22:00
+                    </div>
+                </div>
+
+                <h1 class="hero-title">
+                    Сытные домашние обеды, спешелти-кофе и уют <span>в центре Каспийска</span>
+                </h1>
+
+                <p class="hero-desc">
+                    «Фонтан» объединяет щедрость домашней столовой и атмосферу современной кофейни. Большие порции по честным ценам, авторский интерьер с барельефами родного края, тихая намазхана и быстрый предзаказ еды с собой.
+                </p>
+
+                <div class="hero-cta-group">
+                    <a href="#menu" class="btn-primary">
+                        <span>Выбрать блюда из меню</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                            <path d="M6 9l6 6 6-6"/>
+                        </svg>
+                    </a>
+                    <a href="https://wa.me/79882910202?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%81%D0%B4%D0%B5%D0%BB%D0%B0%D1%82%D1%8C%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%20%D0%B2%20%D0%BA%D0%B0%D1%84%D0%B5%20%D0%A4%D0%BE%D0%BD%D1%82%D0%B0%D0%BD"
+                       target="_blank" rel="noopener noreferrer" class="btn-whatsapp-hero">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="#22C55E">
+                            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                        </svg>
+                        <span>Написать в WhatsApp</span>
+                    </a>
+                </div>
+
+                <!-- 6 ключевых преимуществ заведения -->
+                <div class="features-strip">
+                    <div class="feature-tag">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                        <span>Большие порции, честные цены</span>
+                    </div>
+                    <div class="feature-tag">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/></svg>
+                        <span>Барельефы родного края</span>
+                    </div>
+                    <div class="feature-tag">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                        <span>Отдельная намазхана</span>
+                    </div>
+                    <div class="feature-tag">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2"/></svg>
+                        <span>Завтраки весь день</span>
+                    </div>
+                    <div class="feature-tag">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                        <span>Оплата картой и СБП</span>
+                    </div>
+                    <div class="feature-tag">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/></svg>
+                        <span>Кофе и еда с собой</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Векторная иллюстрация: барельефы Кавказа, арка фонтана и гостеприимство -->
+            <div class="hero-art-card">
+                <svg viewBox="0 0 420 290" width="100%" height="auto" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Интерьер с барельефами родного края и фирменные блюда кафе Фонтан">
+                    <rect width="420" height="290" rx="20" fill="#FBF8F3"/>
+                    <!-- Арка барельефа на фоне -->
+                    <path d="M70 250V135C70 68 132 28 210 28C288 28 350 68 350 135V250" stroke="#E6DDD0" stroke-width="2"/>
+                    <path d="M90 250V140C90 82 142 46 210 46C278 46 330 82 330 140V250" fill="#F3ECE1"/>
+                    <!-- Силуэты гор Дагестана на барельефе -->
+                    <path d="M90 190L155 118L205 168L258 104L330 190V250H90V190Z" fill="#E4D7C5"/>
+                    <path d="M155 118L182 148L165 154L155 118Z" fill="#FBF8F3"/>
+                    <path d="M258 104L286 138L268 144L258 104Z" fill="#FBF8F3"/>
+                    <!-- Стилизованные струи фонтана -->
+                    <path d="M210 220V130" stroke="#B85D3B" stroke-width="3.5" stroke-linecap="round"/>
+                    <path d="M210 148C185 148 170 168 170 192" stroke="#B85D3B" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M210 148C235 148 250 168 250 192" stroke="#B85D3B" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M210 168C193 168 184 182 184 200" stroke="#4A634E" stroke-width="2.5" stroke-linecap="round"/>
+                    <path d="M210 168C227 168 236 182 236 200" stroke="#4A634E" stroke-width="2.5" stroke-linecap="round"/>
+                    <!-- Чаша фонтана -->
+                    <path d="M145 215H275C275 234 248 246 210 246C172 246 145 234 145 215Z" fill="#25201C"/>
+                    <ellipse cx="210" cy="215" rx="65" ry="7" fill="#B85D3B"/>
+                </svg>
+                <div class="art-caption">
+                    <div>
+                        <div style="font-size: 12px; color: var(--text-muted);">Выбор гостей «Фонтана»</div>
+                        <div style="font-weight: 700; font-size: 14px;">Том Ям (350 г) + Лимонад «Фонтан»</div>
+                    </div>
+                    <div style="font-weight: 700; color: var(--accent-copper); font-size: 16px;">750 ₽</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. МЕНЮ БЕЗ ПАГИНАЦИИ И СБОРНЫХ КАРТОЧЕК -->
+    <section class="menu-section" id="menu">
+        <div class="container">
+            <div class="menu-toolbar">
+                <div>
+                    <h2 class="section-heading">Меню кафе «Фонтан»</h2>
+                    <p class="section-sub">Все блюда на одной странице — выберите объём или вкус прямо в карточке</p>
+                </div>
+
+                <div class="search-box">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                    </svg>
+                    <input type="text" id="menu-search" class="search-input" placeholder="Найти блюдо, напиток или ингредиент...">
+                    <button type="button" id="search-clear-btn" class="search-clear" aria-label="Очистить поиск">✕</button>
+                </div>
+            </div>
+
+            <!-- Контейнер категорий и блюд -->
+            <div id="menu-catalog"></div>
+
+            <!-- Пустое состояние при поиске -->
+            <div id="menu-empty" class="hidden" style="text-align: center; padding: 48px 16px; background: #FFFFFF; border-radius: 20px; border: 1px solid var(--border-light);">
+                <h3 style="font-family: var(--font-serif); font-size: 26px; margin-bottom: 8px;">По вашему запросу ничего не найдено</h3>
+                <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 18px;">Попробуйте изменить запрос или вернуться ко всем категориям меню.</p>
+                <button type="button" id="reset-search-btn" class="btn-primary" style="padding: 10px 20px; font-size: 14px;">Показать всё меню</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. УСЛОВИЯ ЗАКАЗА, САМОВЫВОЗА И ДОСТАВКИ -->
+    <section class="conditions-section" id="conditions">
+        <div class="container">
+            <h2 class="section-heading">Условия заказа, самовывоза и доставки</h2>
+            <p class="section-sub">Прозрачные правила, чтобы вы могли удобно пообедать в зале, забрать заказ с собой или оформить доставку</p>
+
+            <div class="conditions-grid">
+                <div class="condition-card">
+                    <div class="condition-icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 11l19-9-9 19-2-8-8-2z"/>
+                        </svg>
+                    </div>
+                    <h3>В зале кафе</h3>
+                    <p>
+                        Свободная посадка и быстрая подача горячих блюд как в хорошей столовой, но в уютной атмосфере кофейни с авторскими барельефами. Для гостей оборудована чистая намазхана.
+                    </p>
+                    <div class="condition-highlight">Оплата картой, наличными или переводом</div>
+                </div>
+
+                <div class="condition-card">
+                    <div class="condition-icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>
+                        </svg>
+                    </div>
+                    <h3>С собой (самовывоз ко времени)</h3>
+                    <p>
+                        Соберите блюда и кофе в корзину на сайте и отправьте заявку в WhatsApp. Укажите время визита — мы бережно упакуем горячий заказ в термобоксы точно к вашему приезду.
+                    </p>
+                    <div class="condition-highlight">Без очереди · г. Каспийск, ул. Каспийская, 2</div>
+                </div>
+
+                <div class="condition-card">
+                    <div class="condition-icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+                        </svg>
+                    </div>
+                    <h3>Доставка по Каспийску</h3>
+                    <p>
+                        Привозим горячие супы, вторые блюда, бургеры и пиццу по всему Каспийску. Минимальная сумма заказа на доставку — 600 ₽. Среднее время ожидания курьера — 35–50 минут.
+                    </p>
+                    <div class="condition-highlight">Бесплатно от 1 500 ₽ (до 1 500 ₽ — 150 ₽)</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. ОТЗЫВЫ ГОСТЕЙ (УНИКАЛЬНЫЕ КАРТОЧКИ БЕЗ ДУБЛИРОВАНИЯ) -->
+    <section class="reviews-section" id="reviews">
+        <div class="container">
+            <div class="reviews-header">
+                <div>
+                    <h2 class="section-heading">Отзывы наших гостей</h2>
+                    <p class="section-sub">Честные оценки посетителей с Яндекс Карт</p>
+                </div>
+
+                <div class="yandex-score-box">
+                    <span class="score-number">5.0</span>
+                    <div>
+                        <div style="font-weight: 700; font-size: 14px;">Отличное место</div>
+                        <div style="font-size: 12px; color: var(--text-muted);">На основе 331 отзыва на Яндекс Картах</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="reviews-grid">
+                <article class="review-card">
+                    <div>
+                        <div class="review-author">
+                            <div class="author-avatar">AU</div>
+                            <div>
+                                <div style="font-weight: 700; font-size: 14px;">Al'bina Umakhanova</div>
+                                <div class="review-stars">★★★★★</div>
+                            </div>
+                        </div>
+                        <p class="review-text">
+                            «Очень уютное и чистое заведение! Интерьер оформлен с душой, красивые барельефы. Порции действительно большие, всё свежее и по-домашнему вкусное, а цены приятно удивляют.»
+                        </p>
+                    </div>
+                    <div class="review-source">Отзыв с Яндекс Карт</div>
+                </article>
+
+                <article class="review-card">
+                    <div>
+                        <div class="review-author">
+                            <div class="author-avatar">ЗЖ</div>
+                            <div>
+                                <div style="font-weight: 700; font-size: 14px;">Зарипат Жалуева</div>
+                                <div class="review-stars">★★★★★</div>
+                            </div>
+                        </div>
+                        <p class="review-text">
+                            «Заходим сюда всей семьёй. Огромный плюс, что есть аккуратная намазхана, приветливый и быстрый персонал. Очень нравится их Том Ям, домашние вторые блюда и фирменные лимонады.»
+                        </p>
+                    </div>
+                    <div class="review-source">Отзыв с Яндекс Карт</div>
+                </article>
+
+                <article class="review-card">
+                    <div>
+                        <div class="review-author">
+                            <div class="author-avatar">R2</div>
+                            <div>
+                                <div style="font-weight: 700; font-size: 14px;">rabiyat2022</div>
+                                <div class="review-stars">★★★★★</div>
+                            </div>
+                        </div>
+                        <p class="review-text">
+                            «Отличное сочетание столовой и кофейни: можно плотно пообедать за адекватные деньги и сразу взять вкусный капучино или облепиховый чай с собой. Всегда вежливое обслуживание.»
+                        </p>
+                    </div>
+                    <div class="review-source">Отзыв с Яндекс Карт</div>
+                </article>
+
+                <article class="review-card">
+                    <div>
+                        <div class="review-author">
+                            <div class="author-avatar">АЭ</div>
+                            <div>
+                                <div style="font-weight: 700; font-size: 14px;">Айбика Э.</div>
+                                <div class="review-stars">★★★★★</div>
+                            </div>
+                        </div>
+                        <p class="review-text">
+                            «Одно из любимых мест в Каспийске! Всегда чисто, уютно, порции щедрые, готовят быстро. Малиновый тарт и гранатово-имбирный чай просто выше всяких похвал.»
+                        </p>
+                    </div>
+                    <div class="review-source">Отзыв с Яндекс Карт</div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. КОНТАКТЫ И ИНТЕРАКТИВНАЯ КАРТА-СХЕМА (БЕЗ СЛОМАННОГО ВИДЖЕТА) -->
+    <section class="contacts-section" id="contacts">
+        <div class="container">
+            <div class="contacts-card">
+                <div class="contacts-info">
+                    <div>
+                        <span style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #E38B6B;">Ждём вас в гости</span>
+                        <h2 style="font-family: var(--font-serif); font-size: clamp(28px, 4vw, 38px); font-weight: 700; margin-top: 6px;">
+                            Как нас найти в Каспийске
+                        </h2>
+
+                        <div class="contact-list">
+                            <div class="contact-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+                                </svg>
+                                <div>
+                                    <div class="contact-item-label">Адрес заведения</div>
+                                    <div class="contact-item-value">Республика Дагестан, г. Каспийск, ул. Каспийская, 2</div>
+                                </div>
+                            </div>
+
+                            <div class="contact-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                                </svg>
+                                <div>
+                                    <div class="contact-item-label">Режим работы</div>
+                                    <div class="contact-item-value">Ежедневно с 08:00 до 22:00 (без выходных)</div>
+                                </div>
+                            </div>
+
+                            <div class="contact-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+                                </svg>
+                                <div>
+                                    <div class="contact-item-label">Телефон и предзаказ</div>
+                                    <div class="contact-item-value">
+                                        <a href="tel:+79882910202" style="text-decoration: underline; text-underline-offset: 4px;">+7 (988) 291-02-02</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div style="font-size: 12px; color: #B8AFA6; margin-bottom: 10px;">Построить маршрут или написать менеджеру:</div>
+                        <div class="map-buttons">
+                            <a href="https://yandex.ru/maps/?text=Каспийск,+улица+Каспийская,+2" target="_blank" rel="noopener noreferrer" class="btn-map">
+                                <span>Открыть в Яндекс Картах</span>
+                            </a>
+                            <a href="https://2gis.ru/kaspiysk/search/Каспийская%202" target="_blank" rel="noopener noreferrer" class="btn-map">
+                                <span>Открыть в 2ГИС</span>
+                            </a>
+                            <a href="https://wa.me/79882910202?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9F%D0%B8%D1%88%D1%83%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20%D0%BA%D0%B0%D1%84%D0%B5%20%D0%A4%D0%BE%D0%BD%D1%82%D0%B0%D0%BD"
+                               target="_blank" rel="noopener noreferrer" class="btn-map" style="background: #22C55E; border-color: #22C55E; color: #1C1815; font-weight: 700;">
+                                <span>Написать в WhatsApp</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Стилизованная интерактивная схема проезда -->
+                <div class="location-visual">
+                    <svg viewBox="0 0 360 250" width="100%" height="auto" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Схема расположения кафе Фонтан на ул. Каспийская, 2">
+                        <rect width="360" height="250" rx="18" fill="#25201C" stroke="rgba(255,255,255,0.1)"/>
+                        <!-- Сетка улиц -->
+                        <path d="M20 75H340" stroke="#3D352E" stroke-width="14" stroke-linecap="round"/>
+                        <path d="M20 175H340" stroke="#3D352E" stroke-width="10" stroke-linecap="round"/>
+                        <path d="M110 20V230" stroke="#3D352E" stroke-width="12" stroke-linecap="round"/>
+                        <path d="M250 20V230" stroke="#4D433B" stroke-width="16" stroke-linecap="round"/>
+                        
+                        <!-- Подпись улицы -->
+                        <text x="250" y="36" fill="#A89F96" font-size="10" font-weight="600" text-anchor="middle" font-family="sans-serif">ул. Каспийская</text>
+                        <text x="72" y="66" fill="#A89F96" font-size="9" font-family="sans-serif">Центр Каспийска</text>
+
+                        <!-- Маркер заведения «Фонтан» -->
+                        <circle cx="250" cy="125" r="34" fill="#B85D3B" fill-opacity="0.22"/>
+                        <circle cx="250" cy="125" r="18" fill="#B85D3B"/>
+                        <circle cx="250" cy="125" r="6" fill="#FFFFFF"/>
+
+                        <!-- Плашка с адресом -->
+                        <rect x="155" y="152" width="190" height="44" rx="12" fill="#FBF8F3"/>
+                        <text x="250" y="171" fill="#25201C" font-size="12" font-weight="700" text-anchor="middle" font-family="sans-serif">Кафе-столовая «ФОНТАН»</text>
+                        <text x="250" y="186" fill="#5F564E" font-size="10.5" font-weight="600" text-anchor="middle" font-family="sans-serif">ул. Каспийская, 2 · 08:00–22:00</text>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. ПОДВАЛ -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div>© «Фонтан» — столовая, кофейня, кафе. г. Каспийск, ул. Каспийская, 2.</div>
+            <div>Ежедневно с 08:00 до 22:00 · Рейтинг 5.0 на Яндекс Картах</div>
+        </div>
+    </footer>
+
+    <!-- Плавающая мобильная кнопка корзины -->
+    <button type="button" class="mobile-float-cart" id="mobile-float-cart">
+        <span>Корзина (<span id="mobile-cart-count">0</span>)</span>
+        <span id="mobile-cart-total" style="color: #E38B6B;">0 ₽</span>
+    </button>
+
+    <!-- 9. ВЫДВИЖНАЯ КОРЗИНА (DRAWER) -->
+    <div class="drawer-backdrop" id="drawer-backdrop"></div>
+    <aside class="cart-drawer" id="cart-drawer" aria-label="Корзина заказа">
+        <div class="drawer-header">
+            <div>
+                <h3 style="font-family: var(--font-serif); font-size: 24px; font-weight: 700;">Ваш заказ</h3>
+                <div style="font-size: 12px; color: var(--text-muted);">Кафе «Фонтан» · ул. Каспийская, 2</div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px;">
+                <button type="button" id="clear-cart-btn" style="background: none; border: none; font-size: 12px; color: var(--text-muted); cursor: pointer; padding: 6px;">Очистить</button>
+                <button type="button" id="close-cart-btn" aria-label="Закрыть корзину" style="width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--border-light); background: var(--bg-cream); cursor: pointer; font-weight: 700;">✕</button>
+            </div>
+        </div>
+
+        <div class="drawer-body">
+            <!-- Пустая корзина -->
+            <div id="cart-empty" style="text-align: center; padding: 48px 16px;">
+                <div style="font-family: var(--font-serif); font-size: 22px; font-weight: 700; margin-bottom: 6px;">Корзина пока пуста</div>
+                <p style="font-size: 13px; color: var(--text-muted);">Добавьте блюда, напитки или десерты из меню — здесь появится расчёт суммы.</p>
+            </div>
+
+            <!-- Список позиций -->
+            <div id="cart-items" style="display: flex; flex-direction: column; gap: 10px;"></div>
+
+            <!-- Подсказка про бесплатную доставку или минимальную сумму -->
+            <div id="delivery-hint" class="hidden" style="padding: 12px 14px; border-radius: 12px; background: var(--accent-olive-soft); color: var(--accent-olive); font-size: 12.5px; font-weight: 600;"></div>
+
+            <!-- Оформление способа получения -->
+            <div id="checkout-fields" class="hidden" style="display: flex; flex-direction: column; gap: 14px; padding-top: 14px; border-top: 1px solid var(--border-light);">
+                <div style="font-size: 13px; font-weight: 700;">Способ получения заказа</div>
+                <div class="mode-switch">
+                    <button type="button" class="mode-btn active" data-mode="pickup">С собой</button>
+                    <button type="button" class="mode-btn" data-mode="delivery">Доставка</button>
+                    <button type="button" class="mode-btn" data-mode="dinein">В зале</button>
+                </div>
+
+                <div class="form-field">
+                    <label for="cust-name">Ваше имя *</label>
+                    <input type="text" id="cust-name" placeholder="Например, Магомед">
+                </div>
+
+                <div class="form-field">
+                    <label for="cust-phone">Телефон для связи *</label>
+                    <input type="tel" id="cust-phone" placeholder="+7 (988) 000-00-00">
+                </div>
+
+                <div class="form-field hidden" id="address-field-wrap">
+                    <label for="cust-address">Адрес доставки в Каспийске *</label>
+                    <input type="text" id="cust-address" placeholder="Улица, дом, подъезд, квартира">
+                </div>
+
+                <div class="form-field">
+                    <label for="cust-comment">Комментарий (время готовности, пожелания)</label>
+                    <input type="text" id="cust-comment" placeholder="Например: заберу к 13:30, без лука">
+                </div>
+            </div>
+        </div>
+
+        <div class="drawer-footer hidden" id="drawer-footer">
+            <div style="display: flex; flex-direction: column; gap: 6px; font-size: 13.5px;">
+                <div style="display: flex; justify-content: space-between; color: var(--text-muted);">
+                    <span>Сумма блюд:</span>
+                    <span id="sum-subtotal" style="font-weight: 700; color: var(--text-main);">0 ₽</span>
+                </div>
+                <div id="sum-delivery-row" class="hidden" style="display: flex; justify-content: space-between; color: var(--text-muted);">
+                    <span>Доставка по Каспийску:</span>
+                    <span id="sum-delivery" style="font-weight: 700; color: var(--text-main);">150 ₽</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; font-size: 17px; font-weight: 700; padding-top: 8px; border-top: 1px solid var(--bg-sand);">
+                    <span>Итого к оплате:</span>
+                    <span id="sum-total" style="color: var(--accent-copper);">0 ₽</span>
+                </div>
+            </div>
+
+            <button type="button" class="btn-wa-submit" id="send-wa-btn">
+                <span>Отправить заказ в WhatsApp</span>
+            </button>
+            <button type="button" class="btn-copy-order" id="copy-order-btn">
+                Скопировать текст заказа
+            </button>
+        </div>
+    </aside>
+
+    <!-- Всплывающее уведомление -->
+    <div class="toast" id="toast">Добавлено в корзину</div>
+
+    <!-- =========================================================
+         11. VANILLA JS: КАТАЛОГ, ВАРИАНТЫ, КОРЗИНА, WHATSAPP И СТАТУС
+         ========================================================= -->
+    <script>
+        const WA_PHONE = '79882910202';
+        const CART_STORAGE_KEY = 'fontan_kaspijsk_cart_v1';
+        const MIN_DELIVERY_ORDER = 600;
+        const FREE_DELIVERY_FROM = 1500;
+        const DELIVERY_PRICE = 150;
+
+        // Полное структурированное меню без дублей и сборных текстовых списков
+        const MENU_DATA = [
+            {
+                id: 'soups-hot',
+                title: 'Супы и вторые блюда',
+                items: [
+                    {
+                        id: 'tom-yam',
+                        name: 'Том Ям',
+                        weight: '350 г',
+                        badge: 'Хит гостей',
+                        desc: 'Пряный тайский суп на кокосовом молоке с тигровыми креветками, шампиньонами, томатами черри, пастой том ям и порцией отварного риса.',
+                        variants: [{ label: 'Стандарт (350 г)', price: 450 }]
+                    },
+                    {
+                        id: 'plov-home',
+                        name: 'Плов по-домашнему с говядиной',
+                        weight: '380 г',
+                        badge: 'Большая порция',
+                        desc: 'Рассыпчатый узбекский рис, мягкие кусочки отборной говядины, сладкая морковь, нут и ароматные восточные специи.',
+                        variants: [{ label: '380 г', price: 280 }]
+                    },
+                    {
+                        id: 'cutlet-puree',
+                        name: 'Домашняя котлета с картофельным пюре',
+                        weight: '340 г',
+                        badge: '',
+                        desc: 'Сочная рубленая котлета из говядины и куриного филе с нежным сливочным пюре и фирменной подливой.',
+                        variants: [{ label: '340 г', price: 250 }]
+                    },
+                    {
+                        id: 'garnish-choice',
+                        name: 'Гарнир на выбор',
+                        weight: '150 г',
+                        badge: '',
+                        desc: 'Свежеприготовленный гарнир на ваш вкус к любому горячему блюду.',
+                        variantTitle: 'Выберите гарнир:',
+                        variants: [
+                            { label: 'Картофель фри', price: 80 },
+                            { label: 'Отварной рис', price: 80 },
+                            { label: 'Картофельное пюре', price: 80 },
+                            { label: 'Гречка', price: 80 }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'burgers-streetfood',
+                title: 'Бургеры и стритфуд',
+                items: [
+                    {
+                        id: 'burger-classic',
+                        name: 'Бургер классический',
+                        weight: '280 г',
+                        badge: 'Выбор котлеты',
+                        desc: 'Мягкая поджаренная булочка бриошь, сочная котлета на выбор, сыр чеддер, свежий салат айсберг, томаты, маринованный огурчик и фирменный соус.',
+                        variantTitle: 'Выберите котлету:',
+                        variants: [
+                            { label: 'С куриной котлетой', price: 200 },
+                            { label: 'С говяжьей котлетой', price: 200 }
+                        ]
+                    },
+                    {
+                        id: 'twister-chicken',
+                        name: 'Твистер с курицей',
+                        weight: '240 г',
+                        badge: 'Удобно с собой',
+                        desc: 'Пшеничная тортилья на гриле с хрустящими стрипсами из куриного филе, свежими томатами, листьями салата и нежным сливочно-чесночным соусом.',
+                        variants: [{ label: '240 г', price: 180 }]
+                    }
+                ]
+            },
+            {
+                id: 'pizza',
+                title: 'Пицца (30 см)',
+                items: [
+                    {
+                        id: 'pizza-pepperoni',
+                        name: 'Пицца Пепперони',
+                        weight: '520 г · 30 см',
+                        badge: 'Хит',
+                        desc: 'Тонкое воздушное тесто, фирменный томатный соус, тягучая моцарелла и пикантная говяжья пепперони.',
+                        variants: [{ label: '30 см', price: 450 }]
+                    },
+                    {
+                        id: 'pizza-chicken-mushrooms',
+                        name: 'Пицца Курица с грибами',
+                        weight: '560 г · 30 см',
+                        badge: '',
+                        desc: 'Сливочный соус, моцарелла, запечённое куриное филе, свежие шампиньоны и ароматный орегано.',
+                        variants: [{ label: '30 см', price: 480 }]
+                    },
+                    {
+                        id: 'pizza-margarita',
+                        name: 'Пицца Маргарита',
+                        weight: '490 г · 30 см',
+                        badge: '',
+                        desc: 'Классическое сочетание томатного соуса из спелых помидоров, сыра моцарелла и душистого базилика.',
+                        variants: [{ label: '30 см', price: 390 }]
+                    }
+                ]
+            },
+            {
+                id: 'salads',
+                title: 'Салаты и закуски',
+                items: [
+                    {
+                        id: 'salad-caesar',
+                        name: 'Салат Цезарь с курицей',
+                        weight: '250 г',
+                        badge: '',
+                        desc: 'Хрустящие листья салата романо, обжаренное куриное филе, томаты черри, пшеничные сухарики, пармезан и фирменная заправка Цезарь.',
+                        variants: [{ label: '250 г', price: 290 }]
+                    },
+                    {
+                        id: 'salad-greek',
+                        name: 'Салат Греческий',
+                        weight: '240 г',
+                        badge: 'Свежий',
+                        desc: 'Спелые томаты, хрустящие огурцы, сладкий болгарский перец, маслины, нежный сыр фета и заправка из оливкового масла.',
+                        variants: [{ label: '240 г', price: 240 }]
+                    }
+                ]
+            },
+            {
+                id: 'breakfast-bakery',
+                title: 'Завтраки и выпечка',
+                items: [
+                    {
+                        id: 'breakfast-omelet',
+                        name: 'Сытный завтрак с омлетом и тостами',
+                        weight: '310 г',
+                        badge: 'Весь день',
+                        desc: 'Пышный сливочный омлет из трёх яиц, поджаренные тосты, свежие овощи, сыр и зелень.',
+                        variants: [{ label: '310 г', price: 240 }]
+                    },
+                    {
+                        id: 'breakfast-syrniki',
+                        name: 'Сырники домашние со сметаной',
+                        weight: '220 г',
+                        badge: 'Весь день',
+                        desc: 'Румяные сырники из фермерского творога с ванилью, подаются с густой сметаной.',
+                        variants: [{ label: '220 г', price: 220 }]
+                    }
+                ]
+            },
+            {
+                id: 'coffee-tea',
+                title: 'Кофе и горячие напитки',
+                items: [
+                    {
+                        id: 'cocoa',
+                        name: 'Какао классический',
+                        weight: '200 / 300 мл',
+                        badge: 'Выбор объёма',
+                        desc: 'Нежный согревающий напиток на основе натурального какао-порошка и горячего молока с бархатистой пенкой.',
+                        variantTitle: 'Выберите объём:',
+                        variants: [
+                            { label: '200 мл', price: 180 },
+                            { label: '300 мл', price: 220 }
+                        ]
+                    },
+                    {
+                        id: 'hot-chocolate',
+                        name: 'Горячий шоколад',
+                        weight: '100 мл',
+                        badge: 'Густой',
+                        desc: 'Насыщенный десертный напиток из растопленного тёмного шоколада и сливок.',
+                        variants: [{ label: '100 мл', price: 200 }]
+                    },
+                    {
+                        id: 'tea-pot',
+                        name: 'Авторский и классический чай',
+                        weight: 'Чайник 500 мл',
+                        badge: 'Выбор вкуса',
+                        desc: 'Ароматный листовой чай или согревающий ягодно-фруктовый сбор в стеклянном чайнике.',
+                        variantTitle: 'Выберите вкус (500 мл):',
+                        variants: [
+                            { label: 'Чёрный чай', price: 200 },
+                            { label: 'Травяной сбор', price: 200 },
+                            { label: 'Облепиха-апельсин', price: 250 },
+                            { label: 'Гранат-имбирь', price: 300 }
+                        ]
+                    },
+                    {
+                        id: 'coffee-classics',
+                        name: 'Кофе с собой и в зале',
+                        weight: '300 мл',
+                        badge: '100% арабика',
+                        desc: 'Свежеобжаренное зерно, правильная экстракция и нежная молочная текстура.',
+                        variantTitle: 'Выберите напиток (300 мл):',
+                        variants: [
+                            { label: 'Капучино', price: 180 },
+                            { label: 'Латте', price: 200 },
+                            { label: 'Айс-латте (холодный)', price: 220 }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'lemonades-fresh',
+                title: 'Лимонады и фреши',
+                items: [
+                    {
+                        id: 'lemonades-300',
+                        name: 'Лимонады авторские',
+                        weight: '300 мл',
+                        badge: 'Освежает',
+                        desc: 'Домашние прохладительные лимонады на основе натуральных ягод, фруктов и свежих трав.',
+                        variantTitle: 'Выберите вкус (300 мл):',
+                        hasOrangeFreshAddon: true,
+                        variants: [
+                            { label: 'Мохито', price: 200 },
+                            { label: 'Голубая лагуна', price: 200 },
+                            { label: 'Щавелевый', price: 220 },
+                            { label: 'Клубника-чили-апельсин', price: 280 },
+                            { label: 'Фирменный «Фонтан»', price: 300 }
+                        ]
+                    },
+                    {
+                        id: 'fresh-300',
+                        name: 'Свежевыжатые фреши',
+                        weight: '300 мл',
+                        badge: '100% натуральный',
+                        desc: 'Отжимаем из спелых фруктов непосредственно перед подачей без добавления сахара и воды.',
+                        variantTitle: 'Выберите фреш (300 мл):',
+                        variants: [
+                            { label: 'Апельсиновый', price: 250 },
+                            { label: 'Яблочный', price: 250 },
+                            { label: 'Грейпфрутовый', price: 300 },
+                            { label: 'Гранатовый', price: 370 }
+                        ]
+                    },
+                    {
+                        id: 'berry-smoothie',
+                        name: 'Ягодный смузи-микс',
+                        weight: '300 мл',
+                        badge: 'Витаминный',
+                        desc: 'Густой освежающий смузи из спелой клубники, малины и чёрной смородины.',
+                        variants: [{ label: '300 мл', price: 300 }]
+                    }
+                ]
+            },
+            {
+                id: 'desserts',
+                title: 'Десерты',
+                items: [
+                    {
+                        id: 'raspberry-tart',
+                        name: 'Малиновый тарт',
+                        weight: '140 г',
+                        badge: 'Хит к кофе',
+                        desc: 'Хрустящая песочная основа, нежный заварной сливочный крем и свежие ягоды спелой малины.',
+                        variants: [{ label: '140 г', price: 300 }]
+                    },
+                    {
+                        id: 'ice-cream',
+                        name: 'Мороженое сливочное',
+                        weight: '100 г',
+                        badge: 'Выбор вкуса',
+                        desc: 'Классический пломбир на натуральных сливках.',
+                        variantTitle: 'Выберите вкус (100 г):',
+                        variants: [
+                            { label: 'Ванильное', price: 60 },
+                            { label: 'Шоколадное', price: 60 }
+                        ]
+                    }
+                ]
+            }
+        ];
+
+        // =========================================================
+        // СОСТОЯНИЕ ПРИЛОЖЕНИЯ
+        // =========================================================
+        const state = {
+            activeCategory: 'all',
+            searchQuery: '',
+            selectedVariants: {}, // { itemId: variantIndex }
+            selectedAddons: {},   // { itemId: boolean }
+            cart: {},             // { cartKey: { itemId, name, variantLabel, addonLabel, unitPrice, qty } }
+            orderMode: 'pickup'   // 'pickup' | 'delivery' | 'dinein'
+        };
+
+        // Инициализация индексов вариантов по умолчанию
+        MENU_DATA.forEach(cat => {
+            cat.items.forEach(item => {
+                state.selectedVariants[item.id] = 0;
+                state.selectedAddons[item.id] = false;
+            });
+        });
+
+        // Загрузка корзины из localStorage
+        function loadCart() {
+            try {
+                const raw = localStorage.getItem(CART_STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && typeof parsed === 'object') {
+                        state.cart = parsed;
+                    }
+                }
+            } catch (e) {
+                console.warn('Ошибка чтения корзины:', e);
+            }
+        }
+
+        function saveCart() {
+            try {
+                localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(state.cart));
+            } catch (e) {
+                console.warn('Ошибка сохранения корзины:', e);
+            }
+        }
+
+        // Формирование уникального ключа позиции в корзине с учётом выбранного варианта и добавки
+        function getCartKey(item) {
+            const vIdx = state.selectedVariants[item.id] || 0;
+            const addon = state.selectedAddons[item.id] ? 'fresh' : 'none';
+            return `${item.id}__v${vIdx}__${addon}`;
+        }
+
+        function getCurrentPrice(item) {
+            const vIdx = state.selectedVariants[item.id] || 0;
+            const variant = item.variants[vIdx] || item.variants[0];
+            const addonCost = (item.hasOrangeFreshAddon && state.selectedAddons[item.id]) ? 80 : 0;
+            return variant.price + addonCost;
+        }
+
+        // =========================================================
+        // ЖИВОЙ СТАТУС РАБОТЫ (08:00 – 22:00 UTC+3 / КАСПИЙСК)
+        // =========================================================
+        function updateLiveWorkStatus() {
+            const dot = document.getElementById('live-status-dot');
+            const text = document.getElementById('live-status-text');
+            try {
+                // Время в Каспийске совпадает с Europe/Moscow (UTC+3)
+                const now = new Date();
+                const mskStr = now.toLocaleString('en-US', { timeZone: 'Europe/Moscow' });
+                const mskDate = new Date(mskStr);
+                const hour = mskDate.getHours();
+
+                if (hour >= 8 && hour < 22) {
+                    dot.classList.remove('closed');
+                    text.textContent = 'Открыто сейчас · до 22:00';
+                } else {
+                    dot.classList.add('closed');
+                    text.textContent = 'Сейчас закрыто · откроемся в 08:00';
+                }
+            } catch (e) {
+                text.textContent = 'Ежедневно с 08:00 до 22:00';
+            }
+        }
+
+        // =========================================================
+        // РЕНДЕРИНГ ВКЛАДОК КАТЕГОРИЙ И КАТАЛОГА МЕНЮ
+        // =========================================================
+        function renderCategoryTabs() {
+            const container = document.getElementById('category-tabs');
+            const tabs = [{ id: 'all', title: 'Все блюда' }, ...MENU_DATA.map(c => ({ id: c.id, title: c.title }))];
+
+            container.innerHTML = tabs.map(tab => `
+                <button type="button" class="cat-pill ${state.activeCategory === tab.id ? 'active' : ''}" data-cat="${tab.id}">
+                    ${tab.title}
+                </button>
+            `).join('');
+
+            container.querySelectorAll('.cat-pill').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.activeCategory = btn.dataset.cat;
+                    renderCategoryTabs();
+                    renderMenuCatalog();
+                    document.getElementById('menu').scrollIntoView({ behavior: 'smooth' });
+                });
+            });
+        }
+
+        function findItem(itemId) {
+            for (const cat of MENU_DATA) {
+                const found = cat.items.find(i => i.id === itemId);
+                if (found) return found;
+            }
+            return null;
+        }
+
+        function renderMenuCatalog() {
+            const catalogEl = document.getElementById('menu-catalog');
+            const emptyEl = document.getElementById('menu-empty');
+            const q = state.searchQuery.trim().toLowerCase();
+            let renderedCount = 0;
+
+            const sectionsHtml = MENU_DATA
+                .filter(cat => state.activeCategory === 'all' || cat.id === state.activeCategory)
+                .map(cat => {
+                    const filteredItems = cat.items.filter(item => {
+                        if (!q) return true;
+                        const inName = item.name.toLowerCase().includes(q);
+                        const inDesc = item.desc.toLowerCase().includes(q);
+                        const inVariants = item.variants.some(v => v.label.toLowerCase().includes(q));
+                        return inName || inDesc || inVariants;
+                    });
+
+                    if (filteredItems.length === 0) return '';
+                    renderedCount += filteredItems.length;
+
+                    const cardsHtml = filteredItems.map(item => {
+                        const vIdx = state.selectedVariants[item.id] || 0;
+                        const currentPrice = getCurrentPrice(item);
+                        const cartKey = getCartKey(item);
+                        const inCartQty = state.cart[cartKey] ? state.cart[cartKey].qty : 0;
+
+                        // Переключатель вариантов (если их больше 1)
+                        let variantsHtml = '';
+                        if (item.variants.length > 1) {
+                            variantsHtml = `
+                                <div class="variant-group">
+                                    <span class="variant-label">${item.variantTitle || 'Выберите вариант:'}</span>
+                                    <div class="variant-pills">
+                                        ${item.variants.map((v, idx) => `
+                                            <button type="button" class="variant-btn ${idx === vIdx ? 'selected' : ''}"
+                                                    onclick="selectVariant('${item.id}', ${idx})">
+                                                ${v.label} · ${v.price} ₽
+                                            </button>
+                                        `).join('')}
+                                    </div>
+                                </div>
+                            `;
+                        }
+
+                        // Опция «Добавить апельсиновый фреш (+80 ₽)» для лимонадов
+                        let addonHtml = '';
+                        if (item.hasOrangeFreshAddon) {
+                            const checked = state.selectedAddons[item.id] ? 'checked' : '';
+                            addonHtml = `
+                                <label class="addon-toggle">
+                                    <input type="checkbox" ${checked} onchange="toggleAddon('${item.id}', this.checked)">
+                                    <span>+ Добавить апельсиновый фреш (+80 ₽)</span>
+                                </label>
+                            `;
+                        }
+
+                        return `
+                            <article class="dish-card">
+                                <div>
+                                    <div class="dish-top-meta">
+                                        ${item.badge ? `<span class="dish-badge">${item.badge}</span>` : ''}
+                                        <span class="dish-weight">${item.weight}</span>
+                                    </div>
+                                    <h3 class="dish-name">${item.name}</h3>
+                                    <p class="dish-desc">${item.desc}</p>
+                                    ${variantsHtml}
+                                    ${addonHtml}
+                                </div>
+
+                                <div class="dish-footer">
+                                    <span class="dish-price">${currentPrice} ₽</span>
+                                    ${inCartQty === 0 ? `
+                                        <button type="button" class="btn-add-dish" onclick="addCurrentVariantToCart('${item.id}')">
+                                            <span>+ В корзину</span>
+                                        </button>
+                                    ` : `
+                                        <div class="qty-stepper">
+                                            <button type="button" onclick="changeCartQty('${cartKey}', -1)" aria-label="Уменьшить">−</button>
+                                            <span>${inCartQty}</span>
+                                            <button type="button" onclick="changeCartQty('${cartKey}', 1)" aria-label="Увеличить">+</button>
+                                        </div>
+                                    `}
+                                </div>
+                            </article>
+                        `;
+                    }).join('');
+
+                    return `
+                        <div class="category-block">
+                            <div class="category-header">
+                                <h3 class="category-title">${cat.title}</h3>
+                                <span class="category-count">${filteredItems.length} поз.</span>
+                            </div>
+                            <div class="dishes-grid">
+                                ${cardsHtml}
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+            catalogEl.innerHTML = sectionsHtml;
+            emptyEl.classList.toggle('hidden', renderedCount > 0);
+        }
+
+        // Выбор опции в карточке
+        window.selectVariant = function(itemId, idx) {
+            state.selectedVariants[itemId] = idx;
+            renderMenuCatalog();
+        };
+
+        window.toggleAddon = function(itemId, isChecked) {
+            state.selectedAddons[itemId] = isChecked;
+            renderMenuCatalog();
+        };
+
+        // Добавление позиции с выбранной опцией в корзину
+        window.addCurrentVariantToCart = function(itemId) {
+            const item = findItem(itemId);
+            if (!item) return;
+
+            const vIdx = state.selectedVariants[item.id] || 0;
+            const variant = item.variants[vIdx] || item.variants[0];
+            const hasAddon = Boolean(item.hasOrangeFreshAddon && state.selectedAddons[item.id]);
+            const unitPrice = getCurrentPrice(item);
+            const cartKey = getCartKey(item);
+
+            if (state.cart[cartKey]) {
+                state.cart[cartKey].qty += 1;
+            } else {
+                state.cart[cartKey] = {
+                    itemId: item.id,
+                    name: item.name,
+                    variantLabel: variant.label,
+                    addonLabel: hasAddon ? '+ апельсиновый фреш' : '',
+                    unitPrice: unitPrice,
+                    qty: 1
+                };
+            }
+
+            saveCart();
+            renderMenuCatalog();
+            renderCart();
+            showToast(`«${item.name}» добавлено в корзину`);
+        };
+
+        window.changeCartQty = function(cartKey, delta) {
+            if (!state.cart[cartKey]) return;
+            state.cart[cartKey].qty += delta;
+            if (state.cart[cartKey].qty <= 0) {
+                delete state.cart[cartKey];
+            }
+            saveCart();
+            renderMenuCatalog();
+            renderCart();
+        };
+
+        // =========================================================
+        // РЕНДЕРИНГ КОРЗИНЫ И РАСЧЁТ ДОСТАВКИ
+        // =========================================================
+        function getTotals() {
+            let count = 0;
+            let subtotal = 0;
+            Object.values(state.cart).forEach(entry => {
+                count += entry.qty;
+                subtotal += entry.unitPrice * entry.qty;
+            });
+
+            let deliveryFee = 0;
+            if (state.orderMode === 'delivery' && subtotal > 0 && subtotal < FREE_DELIVERY_FROM) {
+                deliveryFee = DELIVERY_PRICE;
+            }
+
+            return {
+                count,
+                subtotal,
+                deliveryFee,
+                total: subtotal + deliveryFee
+            };
+        }
+
+        function renderCart() {
+            const { count, subtotal, deliveryFee, total } = getTotals();
+
+            document.getElementById('header-count').textContent = count;
+            document.getElementById('header-total').textContent = `${subtotal} ₽`;
+
+            const mobileBtn = document.getElementById('mobile-float-cart');
+            if (count > 0) {
+                mobileBtn.classList.add('visible');
+                document.getElementById('mobile-cart-count').textContent = count;
+                document.getElementById('mobile-cart-total').textContent = `${subtotal} ₽`;
+            } else {
+                mobileBtn.classList.remove('visible');
+            }
+
+            const emptyEl = document.getElementById('cart-empty');
+            const itemsEl = document.getElementById('cart-items');
+            const hintEl = document.getElementById('delivery-hint');
+            const fieldsEl = document.getElementById('checkout-fields');
+            const footerEl = document.getElementById('drawer-footer');
+
+            if (count === 0) {
+                emptyEl.classList.remove('hidden');
+                itemsEl.innerHTML = '';
+                hintEl.classList.add('hidden');
+                fieldsEl.classList.add('hidden');
+                footerEl.classList.add('hidden');
+                return;
+            }
+
+            emptyEl.classList.add('hidden');
+            fieldsEl.classList.remove('hidden');
+            footerEl.classList.remove('hidden');
+
+            itemsEl.innerHTML = Object.entries(state.cart).map(([key, entry]) => {
+                const subOptions = [entry.variantLabel, entry.addonLabel].filter(Boolean).join(' · ');
+                return `
+                    <div class="cart-item-row">
+                        <div style="min-width: 0; flex: 1;">
+                            <div style="font-weight: 700; font-size: 14px; color: var(--text-main);">${entry.name}</div>
+                            <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">${subOptions} · ${entry.unitPrice} ₽</div>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 10px; flex-shrink: 0;">
+                            <div class="qty-stepper" style="background: var(--bg-sand); color: var(--text-main);">
+                                <button type="button" onclick="changeCartQty('${key}', -1)" style="background: #FFFFFF; color: var(--text-main);">−</button>
+                                <span style="color: var(--text-main);">${entry.qty}</span>
+                                <button type="button" onclick="changeCartQty('${key}', 1)" style="background: #FFFFFF; color: var(--text-main);">+</button>
+                            </div>
+                            <div style="font-weight: 700; font-size: 14px; min-width: 54px; text-align: right;">
+                                ${entry.unitPrice * entry.qty} ₽
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Подсказки для режима доставки
+            if (state.orderMode === 'delivery') {
+                hintEl.classList.remove('hidden');
+                if (subtotal < MIN_DELIVERY_ORDER) {
+                    hintEl.textContent = `Минимальная сумма доставки — ${MIN_DELIVERY_ORDER} ₽. Добавьте ещё на ${MIN_DELIVERY_ORDER - subtotal} ₽ (или выберите самовывоз «С собой» без ограничений).`;
+                } else if (subtotal < FREE_DELIVERY_FROM) {
+                    hintEl.textContent = `До бесплатной доставки по Каспийску осталось ${FREE_DELIVERY_FROM - subtotal} ₽.`;
+                } else {
+                    hintEl.textContent = 'Отлично! Для вашего заказа действует бесплатная доставка по Каспийску.';
+                }
+            } else {
+                hintEl.classList.add('hidden');
+            }
+
+            document.getElementById('sum-subtotal').textContent = `${subtotal} ₽`;
+            const delRow = document.getElementById('sum-delivery-row');
+            if (state.orderMode === 'delivery') {
+                delRow.classList.remove('hidden');
+                document.getElementById('sum-delivery').textContent = deliveryFee === 0 ? 'Бесплатно' : `${deliveryFee} ₽`;
+            } else {
+                delRow.classList.add('hidden');
+            }
+            document.getElementById('sum-total').textContent = `${total} ₽`;
+        }
+
+        // =========================================================
+        // ФОРМИРОВАНИЕ ТЕКСТА ЗАКАЗА ДЛЯ WHATSAPP
+        // =========================================================
+        function buildWhatsAppText() {
+            const name = document.getElementById('cust-name').value.trim();
+            const phone = document.getElementById('cust-phone').value.trim();
+            const address = document.getElementById('cust-address').value.trim();
+            const comment = document.getElementById('cust-comment').value.trim();
+            const { subtotal, deliveryFee, total } = getTotals();
+
+            if (!name || !phone) {
+                showToast('Укажите ваше имя и номер телефона');
+                return null;
+            }
+            if (state.orderMode === 'delivery') {
+                if (subtotal < MIN_DELIVERY_ORDER) {
+                    showToast(`Минимальный заказ на доставку — ${MIN_DELIVERY_ORDER} ₽`);
+                    return null;
+                }
+                if (!address) {
+                    showToast('Укажите адрес доставки в Каспийске');
+                    return null;
+                }
+            }
+
+            const modeTitles = {
+                pickup: 'Самовывоз (с собой) — ул. Каспийская, 2',
+                delivery: `Доставка по Каспийску (${deliveryFee === 0 ? 'бесплатно' : deliveryFee + ' ₽'})`,
+                dinein: 'Предзаказ в зале кафе — ул. Каспийская, 2'
+            };
+
+            const lines = [
+                'Здравствуйте! Хочу оформить заказ в кафе «Фонтан» (Каспийск):',
+                ''
+            ];
+
+            Object.values(state.cart).forEach((entry, index) => {
+                const opts = [entry.variantLabel, entry.addonLabel].filter(Boolean).join(', ');
+                lines.push(`${index + 1}. ${entry.name} (${opts}) × ${entry.qty} = ${entry.unitPrice * entry.qty} ₽`);
+            });
+
+            lines.push('');
+            lines.push(`Способ получения: ${modeTitles[state.orderMode]}`);
+            if (state.orderMode === 'delivery') {
+                lines.push(`Адрес: ${address}`);
+            }
+            lines.push(`ИТОГО: ${total} ₽`);
+            lines.push('');
+            lines.push(`Имя: ${name}`);
+            lines.push(`Телефон: ${phone}`);
+            if (comment) {
+                lines.push(`Комментарий: ${comment}`);
+            }
+
+            return lines.join('\n');
+        }
+
+        // =========================================================
+        // УПРАВЛЕНИЕ DRAWER, ПОИСКОМ И ТОСТАМИ
+        // =========================================================
+        function openDrawer() {
+            document.getElementById('drawer-backdrop').classList.add('open');
+            document.getElementById('cart-drawer').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeDrawer() {
+            document.getElementById('drawer-backdrop').classList.remove('open');
+            document.getElementById('cart-drawer').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        let toastTimeout = null;
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            el.textContent = msg;
+            el.classList.add('show');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => el.classList.remove('show'), 2600);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadCart();
+            updateLiveWorkStatus();
+            renderCategoryTabs();
+            renderMenuCatalog();
+            renderCart();
+
+            // Открытие и закрытие корзины
+            document.getElementById('open-cart-btn').addEventListener('click', openDrawer);
+            document.getElementById('mobile-float-cart').addEventListener('click', openDrawer);
+            document.getElementById('close-cart-btn').addEventListener('click', closeDrawer);
+            document.getElementById('drawer-backdrop').addEventListener('click', closeDrawer);
+
+            document.getElementById('clear-cart-btn').addEventListener('click', () => {
+                state.cart = {};
+                saveCart();
+                renderMenuCatalog();
+                renderCart();
+                showToast('Корзина очищена');
+            });
+
+            // Поиск по меню
+            const searchInput = document.getElementById('menu-search');
+            const clearSearchBtn = document.getElementById('search-clear-btn');
+
+            searchInput.addEventListener('input', (e) => {
+                state.searchQuery = e.target.value;
+                clearSearchBtn.style.display = state.searchQuery ? 'block' : 'none';
+                renderMenuCatalog();
+            });
+
+            clearSearchBtn.addEventListener('click', () => {
+                state.searchQuery = '';
+                searchInput.value = '';
+                clearSearchBtn.style.display = 'none';
+                renderMenuCatalog();
+            });
+
+            document.getElementById('reset-search-btn').addEventListener('click', () => {
+                state.searchQuery = '';
+                state.activeCategory = 'all';
+                searchInput.value = '';
+                clearSearchBtn.style.display = 'none';
+                renderCategoryTabs();
+                renderMenuCatalog();
+            });
+
+            // Переключение способа получения в корзине
+            document.querySelectorAll('.mode-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.orderMode = btn.dataset.mode;
+                    document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    document.getElementById('address-field-wrap').classList.toggle('hidden', state.orderMode !== 'delivery');
+                    renderCart();
+                });
+            });
+
+            // Отправка заказа в WhatsApp
+            document.getElementById('send-wa-btn').addEventListener('click', () => {
+                const text = buildWhatsAppText();
+                if (!text) return;
+                window.open(`https://wa.me/${WA_PHONE}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+            });
+
+            // Копирование текста заказа в буфер
+            document.getElementById('copy-order-btn').addEventListener('click', () => {
+                const text = buildWhatsAppText();
+                if (!text) return;
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                document.body.appendChild(ta);
+                ta.select();
+                try {
+                    document.execCommand('copy');
+                    showToast('Текст заказа скопирован');
+                } catch (e) {
+                    showToast('Не удалось скопировать');
+                }
+                document.body.removeChild(ta);
+            });
+        });
+    </script>
+</body>
+</html>
